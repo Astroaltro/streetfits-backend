@@ -150,7 +150,7 @@ app.get('/api/products/:id', async (req, res) => {
 
 app.post('/api/products', upload.single('image'), async (req, res) => {
     const { name, description, price, salePrice, stock, category } = req.body;
-    const imageUrl = req.file ? `https://streetfits-api.onrender.com/uploads/${req.file.filename}` : null;
+    const imageUrl = req.file ? `https://streetfits.online/uploads/${req.file.filename}` : null;
     try {
         const result = await pool.query(
             `INSERT INTO products (name, description, price, sale_price, stock, category, image) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
@@ -168,7 +168,7 @@ app.put('/api/products/:id', upload.single('image'), async (req, res) => {
     let imageUrl = existingImage;
 
     if (req.file) {
-        imageUrl = `https://streetfits-api.onrender.com/uploads/${req.file.filename}`;
+        imageUrl = `https://streetfits.online/uploads/${req.file.filename}`;
         if (existingImage) moveToTrash(existingImage);
     }
 
